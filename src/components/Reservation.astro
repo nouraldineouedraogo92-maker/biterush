@@ -1,0 +1,106 @@
+---
+import { site } from '../config/site.config';
+---
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="res-wrap">
+      <div class="res-left reveal">
+        <span class="eyebrow">Commander maintenant</span>
+        <h2>Envie de BiteRush ?</h2>
+        <p>Remplissez le formulaire — votre commande part directement sur WhatsApp. On vous répond en moins de 2 minutes.</p>
+        <div class="res-info">
+          <div class="res-info-item">
+            <span class="res-info-icon">⏱️</span>
+            <span>Livraison en <strong>30 min</strong></span>
+          </div>
+          <div class="res-info-item">
+            <span class="res-info-icon">📍</span>
+            <span>{site.contact.address}</span>
+          </div>
+          <div class="res-info-item">
+            <span class="res-info-icon">📞</span>
+            <a href={`tel:+${site.contact.whatsapp}`} style="color:var(--green);font-weight:600;">{site.contact.phoneDisplay}</a>
+          </div>
+        </div>
+      </div>
+
+      <form id="orderForm" class="res-form reveal" novalidate>
+        <div class="field">
+          <label for="ord-name">Votre prénom *</label>
+          <input id="ord-name" name="name" type="text" placeholder="Salif" required />
+        </div>
+        <div class="field">
+          <label for="ord-items">Ce que vous souhaitez commander *</label>
+          <textarea id="ord-items" name="items" rows={3} placeholder="Ex : 1 Pizza Royale, 2 Shawarma maison, 1 Poulet croustillant…" required></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ord-qty">Nombre de personnes</label>
+            <select id="ord-qty" name="qty">
+              {[1,2,3,4,5,6].map(n => <option value={n}>{n} personne{n > 1 ? 's' : ''}</option>)}
+              <option value="7+">7+ personnes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ord-delivery">Livraison ou sur place ?</label>
+            <select id="ord-delivery" name="delivery">
+              <option value="Livraison">Livraison</option>
+              <option value="Sur place">Sur place</option>
+              <option value="À emporter">À emporter</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ord-address">Adresse de livraison</label>
+          <input id="ord-address" name="address" type="text" placeholder="Secteur, quartier, point de repère…" />
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg class="ic" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.117 1.524 5.849L.057 23.868a.5.5 0 0 0 .625.606l6.264-1.643A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.585-.5-5.088-1.373l-.363-.213-3.761.986.998-3.646-.236-.374A10 10 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Envoyer ma commande sur WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .res-wrap { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+  .res-left h2 { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; margin-top:12px; margin-bottom:16px; }
+  .res-left p { color:var(--muted); line-height:1.8; font-size:0.95rem; margin-bottom:28px; }
+  .res-info { display:flex; flex-direction:column; gap:14px; }
+  .res-info-item { display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--fg); }
+  .res-info-icon { font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+  .res-form { background:var(--card); border-radius:24px; padding:32px; box-shadow:0 4px 24px -8px hsla(25,30%,12%,0.12); display:flex; flex-direction:column; gap:20px; }
+  .field { display:flex; flex-direction:column; gap:7px; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  label { font-size:0.78rem; font-weight:600; letter-spacing:0.04em; color:var(--muted); text-transform:uppercase; }
+  input, select, textarea { border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; font-size:0.9rem; font-family:inherit; background:var(--bg); color:var(--fg); transition:border-color .2s; width:100%; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--green); }
+  textarea { resize:vertical; }
+  .btn-submit { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--wa); color:#fff; padding:16px; border-radius:9999px; border:none; cursor:pointer; font-size:0.9rem; font-weight:700; font-family:inherit; transition:all .3s; }
+  .btn-submit .ic { width:1.2em; height:1.2em; fill:currentColor; stroke:none; flex-shrink:0; }
+  .btn-submit:hover { background:var(--wa-dark); transform:scale(1.02); }
+
+  @media (max-width:768px) {
+    .res-wrap { grid-template-columns:1fr; gap:36px; }
+    .field-row { grid-template-columns:1fr; }
+  }
+</style>
+
+<script define:vars={{ whatsapp: site.contact.whatsapp, brandName: site.brand.name }}>
+  document.getElementById('orderForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const name = (f.querySelector('[name=name]') as HTMLInputElement).value.trim();
+    const items = (f.querySelector('[name=items]') as HTMLTextAreaElement).value.trim();
+    const qty = (f.querySelector('[name=qty]') as HTMLSelectElement).value;
+    const delivery = (f.querySelector('[name=delivery]') as HTMLSelectElement).value;
+    const address = (f.querySelector('[name=address]') as HTMLInputElement).value.trim();
+    if (!name || !items) return;
+    let msg = `Bonjour ${brandName} 👋\n\nNom : ${name}\nCommande : ${items}\nNombre de personnes : ${qty}\nMode : ${delivery}`;
+    if (address) msg += `\nAdresse : ${address}`;
+    msg += '\n\nMerci !';
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>

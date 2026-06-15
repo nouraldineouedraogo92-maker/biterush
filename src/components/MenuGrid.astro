@@ -1,0 +1,67 @@
+---
+import { site } from '../config/site.config';
+
+const wa = (name: string) =>
+  `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(`Bonjour ${site.brand.name} 👋 Je voudrais commander : ${name}. Merci !`)}`;
+---
+
+<section id="menu" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Notre menu</span>
+      <h2>Fraîcheur &amp; Saveurs</h2>
+      <p>Tout préparé à la commande. Ingrédients frais, portions généreuses, goût garanti.</p>
+    </div>
+
+    <div class="menu-grid reveal">
+      {site.menu.flatMap((cat) => cat.items).map((item) => (
+        <div class="dish-card">
+          <div class="dish-img-wrap">
+            <img src={item.img} alt={item.name} loading="lazy" width="400" height="300" />
+            {item.tag && <span class="dish-tag">{item.tag}</span>}
+          </div>
+          <div class="dish-body">
+            <h3>{item.name}</h3>
+            <p>{item.desc}</p>
+            <div class="dish-footer">
+              <span class="dish-price">{item.price}</span>
+              <a href={wa(item.name)} target="_blank" rel="noopener" class="btn-order-sm">
+                <svg class="ic" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.117 1.524 5.849L.057 23.868a.5.5 0 0 0 .625.606l6.264-1.643A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.847 0-3.585-.5-5.088-1.373l-.363-.213-3.761.986.998-3.646-.236-.374A10 10 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                Commander
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header { text-align:center; max-width:640px; margin:0 auto 64px; }
+  .section-header h2 { font-size:clamp(2rem,4vw,3.5rem); font-weight:700; margin-bottom:16px; margin-top:12px; }
+  .section-header p { color:var(--muted); font-size:1.05rem; }
+  .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:8px; }
+  .dish-card { background:linear-gradient(180deg,var(--card),hsl(36,38%,94%)); border-radius:24px; overflow:hidden; box-shadow:0 4px 20px -8px hsla(25,30%,12%,0.15); transition:all .4s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; }
+  .dish-card:hover { box-shadow:0 20px 50px -20px hsla(158,70%,20%,0.35); transform:translateY(-6px); }
+  .dish-img-wrap { position:relative; aspect-ratio:4/3; overflow:hidden; }
+  .dish-img-wrap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+  .dish-card:hover .dish-img-wrap img { transform:scale(1.1); }
+  .dish-tag { position:absolute; top:14px; left:14px; background:var(--gold); color:var(--charcoal); padding:4px 12px; border-radius:9999px; font-size:0.72rem; font-weight:700; box-shadow:0 4px 16px -4px hsla(25,30%,12%,0.3); z-index:2; }
+  .dish-body { padding:22px; display:flex; flex-direction:column; flex:1; }
+  .dish-body h3 { font-family:'Fraunces',serif; font-size:1.3rem; font-weight:700; margin-bottom:8px; }
+  .dish-body p { color:var(--muted); font-size:0.875rem; margin-bottom:20px; flex:1; line-height:1.6; }
+  .dish-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .dish-price { font-family:'Fraunces',serif; font-size:1.1rem; font-weight:700; color:var(--terra); }
+  .btn-order-sm { display:inline-flex; align-items:center; gap:7px; background:var(--green); color:#fff; padding:9px 16px; border-radius:9999px; font-size:0.75rem; font-weight:700; transition:background .3s; }
+  .btn-order-sm .ic { width:1.05em; height:1.05em; fill:currentColor; stroke:none; flex-shrink:0; }
+  .btn-order-sm:hover { background:var(--green-light); }
+
+  @media (max-width:900px) { .menu-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) {
+    .menu-grid { grid-template-columns:1fr 1fr; gap:14px; }
+    .dish-body { padding:14px; }
+    .dish-body h3 { font-size:1.05rem; }
+  }
+  @media (max-width:380px) { .menu-grid { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,40 @@
+---
+const args = [
+  { icon: '🍕', title: 'Fait à la commande', desc: 'Chaque plat est préparé au moment de votre commande. Rien de réchauffé.' },
+  { icon: '⚡', title: 'Livraison express', desc: 'Livraison en 30 min à Ouaga 2000 et secteurs voisins. Suivi WhatsApp.' },
+  { icon: '💰', title: 'Prix accessibles', desc: 'Des portions généreuses à des prix justes. Menu famille disponible.' },
+  { icon: '📱', title: 'Commande en 1 message', desc: 'Pas d\'app à télécharger. Un message WhatsApp et c\'est parti.' },
+  { icon: '🌿', title: 'Ingrédients frais', desc: 'Approvisionnement quotidien. Légumes frais, viandes sélectionnées.' },
+  { icon: '😊', title: '200+ clients satisfaits', desc: 'Note 4.9/5 sur WhatsApp. Nos clients reviennent chaque semaine.' },
+];
+---
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Pourquoi BiteRush ?</span>
+      <h2>Le fast-food qui tient ses promesses</h2>
+    </div>
+    <div class="why-grid">
+      {args.map((a) => (
+        <div class="why-card reveal">
+          <div class="why-icon">{a.icon}</div>
+          <h3>{a.title}</h3>
+          <p>{a.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header { text-align:center; max-width:640px; margin:0 auto 56px; }
+  .section-header h2 { font-size:clamp(1.8rem,3.5vw,3rem); font-weight:700; margin-top:12px; }
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:768px) { .why-grid { grid-template-columns:1fr; } }
+  .why-card { background:var(--card); border-radius:24px; padding:28px; border:1px solid hsla(30,25%,85%,0.6); box-shadow:0 4px 20px -8px hsla(25,30%,12%,0.12); transition:all .4s; }
+  .why-card:hover { box-shadow:0 20px 50px -20px hsla(158,70%,20%,0.3); transform:translateY(-4px); }
+  .why-icon { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg,var(--green),var(--green-light)); display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:1.6rem; box-shadow:0 8px 30px -8px hsla(158,60%,42%,0.4); }
+  .why-card h3 { font-family:'Fraunces',serif; font-size:1.1rem; font-weight:700; margin-bottom:8px; }
+  .why-card p { color:var(--muted); font-size:0.875rem; line-height:1.6; }
+</style>

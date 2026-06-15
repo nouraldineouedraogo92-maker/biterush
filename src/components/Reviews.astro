@@ -1,0 +1,64 @@
+---
+import { site } from '../config/site.config';
+if (!site.showReviews) return;
+---
+
+<section id="avis" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Avis clients</span>
+      <h2>Ils adorent BiteRush</h2>
+      <div class="rating-row">
+        <div class="meta-stars">
+          {[1,2,3,4,5].map(() => (
+            <svg viewBox="0 0 24 24" class="ic-star"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          ))}
+        </div>
+        <span class="rating-num">4.9</span>
+        <span style="color:var(--muted);font-size:0.9rem">/ 5 · 200+ avis WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {site.reviews.map((r) => (
+        <div class="review-card reveal">
+          <div class="quote-icon">
+            <svg viewBox="0 0 24 24" class="ic-q"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          </div>
+          <div class="t-stars">
+            {Array.from({ length: r.stars }).map(() => (
+              <svg viewBox="0 0 24 24" class="ic-star"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            ))}
+          </div>
+          <blockquote>« {r.text} »</blockquote>
+          <div class="review-author">
+            <div class="author-avatar">{r.author[0]}</div>
+            <div>
+              <div class="author-name">{r.author}</div>
+              <div class="author-area">{r.area}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header { text-align:center; max-width:640px; margin:0 auto 56px; }
+  .section-header h2 { font-size:clamp(1.8rem,3.5vw,3rem); font-weight:700; margin-top:12px; margin-bottom:16px; }
+  .rating-row { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .meta-stars { display:flex; gap:2px; color:var(--gold); }
+  .ic-star { width:1.1rem; height:1.1rem; fill:currentColor; stroke:none; }
+  .rating-num { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:700; }
+  .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; }
+  .review-card { background:linear-gradient(180deg,var(--card),hsl(36,38%,94%)); border-radius:24px; padding:28px; box-shadow:0 4px 20px -8px hsla(25,30%,12%,0.12); border:1px solid hsla(30,25%,85%,0.6); display:flex; flex-direction:column; gap:12px; }
+  .quote-icon { color:hsla(18,75%,52%,0.3); }
+  .ic-q { width:32px; height:32px; fill:currentColor; stroke:none; }
+  .t-stars { display:flex; gap:2px; color:var(--gold); }
+  blockquote { font-family:'Fraunces',serif; font-size:1rem; font-style:italic; color:var(--fg); line-height:1.7; flex:1; }
+  .review-author { display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--border); }
+  .author-avatar { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--terra),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:1.1rem; font-weight:700; color:#fff; flex-shrink:0; }
+  .author-name { font-weight:600; font-size:0.9rem; }
+  .author-area { font-size:0.78rem; color:var(--muted); }
+</style>

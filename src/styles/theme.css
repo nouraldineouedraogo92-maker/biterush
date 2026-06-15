@@ -1,0 +1,56 @@
+/* ── FastFood / BiteRush theme ── */
+:root {
+  --green:       hsl(158,70%,30%);
+  --green-light: hsl(158,60%,42%);
+  --terra:       hsl(18,75%,52%);
+  --gold:        hsl(42,78%,55%);
+  --gold-light:  hsl(42,70%,68%);
+  --charcoal:    hsl(25,25%,14%);
+  --bg:          hsl(36,38%,96%);
+  --card:        hsl(36,50%,99%);
+  --fg:          hsl(25,30%,12%);
+  --muted:       hsl(25,15%,38%);
+  --border:      hsl(30,25%,85%);
+  --muted-bg:    hsl(36,25%,90%);
+  --wa:          #25D366;
+  --wa-dark:     #1ebe5a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--terra);
+  display: block;
+}
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-muted { background: var(--muted-bg); }
+
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.anim-up { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity:1; transform:none; transition:none; }
+  .anim-up { animation:none; }
+}
